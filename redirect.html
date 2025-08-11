@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Redirecting...</title>
+<script>
+// Extract access token from URL hash fragment
+const hash = window.location.hash.substring(1);
+const params = new URLSearchParams(hash);
+const token = params.get('access_token');
+
+if (token) {
+    // Save token in localStorage
+    localStorage.setItem('deriv_access_token', token);
+    // Redirect back to main tool page
+    window.location.href = 'index.html';
+} else {
+    document.body.innerHTML = '<h1 style="color:white;">No token found. Please try logging in again.</h1>';
+}
+</script>
+<style>
+    body { background-color: #021029; font-family: Arial, sans-serif; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; }
+</style>
+</head>
+<body>
+<h1>Connecting to Deriv...</h1>
+</body>
+</html>
